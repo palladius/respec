@@ -1,0 +1,17 @@
+apiVersion: respec.palladius.it/v1
+kind: SpecBlueprint
+
+metadata:
+  slug: aggejjo
+  aliases:
+    - agj
+  category: agents
+  title: "Aggejjo (agj) — Rust CLI harness with programmable threads and a Jev traffic-light gate"
+  created_at: "2026-11-28"
+
+implementation:
+  status: active
+  github_repo: "https://github.com/palladius/aggejjo"
+  git_ssh: "git@github.com:palladius/aggejjo.git"
+  local_checkout: "~/git/aggejjo"
+  note: "Queste specs sono implementate in https://github.com/palladius/aggejjo (CLI binary: agj). Questa cartella contiene solo specifiche."
