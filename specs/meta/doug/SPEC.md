@@ -13,9 +13,9 @@ living_spec: "~/git/doug/docs/SPEC.md"
 
 # 🎩 Doug Edgeworth (`doug`) — Pointer to Living Specification
 
-> **Living Specification**: [`~/git/doug/docs/SPEC.md`](file:///usr/local/google/home/ricc/git/doug/docs/SPEC.md)  
-> **Intent (10 lines)**: [`~/git/doug/docs/INTENT.md`](file:///usr/local/google/home/ricc/git/doug/docs/INTENT.md)  
-> **Repository**: [`https://github.com/palladius/doug`](https://github.com/palladius/doug) (`~/git/doug`)
+> **Living Specification**: [`doug/docs/SPEC.md`](https://github.com/palladius/doug/blob/main/docs/SPEC.md) (`~/git/doug/docs/SPEC.md`)  
+> **Intent (10 lines)**: [`doug/docs/INTENT.md`](https://github.com/palladius/doug/blob/main/docs/INTENT.md) (`~/git/doug/docs/INTENT.md`)  
+> **Repository**: [`github.com/palladius/doug`](https://github.com/palladius/doug) (`~/git/doug`)
 
 ---
 

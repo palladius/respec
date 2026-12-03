@@ -2,6 +2,10 @@
 
 All notable changes to respec are documented here.
 
+## 0.3.7
+
+- Cleaned local `file:///` paths in `specs/meta/doug/{SPEC.md,README.md}` to canonical GitHub URLs (`https://github.com/palladius/doug/blob/main/docs/{SPEC,INTENT}.md`).
+
 ## 0.3.6
 
 - Added `specs/meta/doug/` (`SPEC.md`, `README.md`, `blueprint.yaml`, `input_prompt.md`): multi-site Ruby on Rails 8 editorial platform & graphically debuggable Cloud Tasks HTTP step-by-step DAG workflow engine for Google Cloud Run (`min-instances=0`), featuring PostgreSQL per-step payload checkpointing, 1-click deterministic replay from failed steps (`/admin`), and an armored 3-tier hybrid crawler (`RSS` + `Jina Reader` + `Gemini Search Grounding` + `QuoteVerifier`).

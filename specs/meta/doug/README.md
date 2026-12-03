@@ -1,6 +1,6 @@
 # 🎩 Doug Edgeworth (`doug`)
 
-> **Target Implementation Repository & Living Spec**: `~/git/doug` ([`github.com/palladius/doug`](https://github.com/palladius/doug)) — see [`~/git/doug/docs/SPEC.md`](file:///usr/local/google/home/ricc/git/doug/docs/SPEC.md) and [`blueprint.yaml`](blueprint.yaml).  
+> **Target Implementation Repository & Living Spec**: [`github.com/palladius/doug`](https://github.com/palladius/doug) (`~/git/doug`) — see [`doug/docs/SPEC.md`](https://github.com/palladius/doug/blob/main/docs/SPEC.md) and [`blueprint.yaml`](blueprint.yaml).  
 > Per `respec` rules, this directory hosts **specifications only** (zero application code).
 
 ## Overview
