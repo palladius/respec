@@ -1,69 +1,120 @@
 ---
-speck_version: "0.1"
-mode: oneshot
+speck_version: "0.2"
+mode: iterative
 created_at: "2026-10-28T09:35:00Z"
+updated_at: "2026-12-04T14:50:00+01:00"
 category: tools
 slug: carlessian-dashboard
-title: Carlessian Observability Suite (Grafana + Prometheus)
+aliases:
+  - carlessian-palantir
+  - palantir
+title: "Carlessian Palantir (Carlessian Dashboard) — Unified Operational & Observability Control Plane"
+implementation_repo: "https://github.com/palladius/carlessian-palantir"
 ---
 
-# Carlessian Observability Suite 📊🚛
+# Carlessian Palantir (`carlessian-dashboard`) 🔮📊
 
-Una suite open source di osservabilità unificata (basata sullo stack Prometheus + Grafana + Blackbox Prober) per monitorare tutti i servizi, workstation/server personali e applicazioni del micromondo Carlessiano.
+> **Implementation Repo:** [`palladius/carlessian-palantir`](https://github.com/palladius/carlessian-palantir) (`~/git/carlessian-palantir`, private-first).
+
+Un **Single Pane (Pain) of Glass** operativo e di osservabilità per tutto l'ecosistema Carlessiano: unisce in un'unica vista **le issue aperte**, **i deploy/push rotti su tutte le piattaforme**, **lo stato dei track Conductor locali**, **gli alert via email (inclusi futuri SLO GCP)** e **i controlli sintetici / deploy freshness** (Prometheus + Grafana).
 
 ---
 
 ## 🎯 Obiettivi (Goals)
 
-1. **Dashboard Unica ("Pannello di Controllo Carlessiano"):**
-   - Raccogliere e visualizzare lo stato di salute di tutti i computer (MacBook, `mini-lobby`, Linux `derek`, Synology NAS).
-   - Raccogliere e visualizzare lo stato di tutte le web app e servizi personali (Septober, Family Mahjong 3D, Chess 3D, bot Hermes/Lobby, siti web, API Cloud Run).
+### Pillar 1 — Operational Control Plane ("Cos'è rotto o aperto adesso?")
 
-2. **Sintetici & Integration Testing Applicativo:**
-   - Non solo ping HTTP statico (200 OK), ma controlli sintetici funzionali:
-     - *Playability check:* verificare che l'interfaccia di un gioco (es. Chess 3D, Mahjong) risponda e si carichi senza crash JavaScript.
-     - *API verification:* verificare endpoint chiave (es. API di Septober o backend Rails/Python).
+1. **🐙 GitHub (Read-Only):**
+   - Tutte le **GitHub Issues (GHI)** aperte nei repo di `palladius` (e org configurate), con filtro immediato:
+     - **Su di me** (assegnate a me, o in attesa di mia risposta / `agy-request-info`).
+     - **Non su di me / Altri / Agent-triaged** (`agy-actionable`, `agy-non-automateable`, `location:*`, `host:*`).
+   - **Broken Pushes & Builds**: GitHub Actions fallite e **GitHub Pages (`GHP`)** deploy rotti.
 
-3. **Deploy Freshness Assertion (Anti-Incagliamento):**
-   - Asserire che la versione/commit deployata (esposta nel footer o su `/.well-known/version.json`) coincida esattamente con l'ultimo release tag / commit SHA su GitHub (`main`).
-   - Evitare deploy "incagliati" (dove GitHub Actions fallisce silenziosamente o Vercel/Cloudflare/Cloud Run non aggiorna l'artefatto).
+2. **🦊 GitLab (Read-Only):**
+   - Tutte le **GitLab Issues (GLI)** aperte (stessa distinzione *su di me* vs *altri*).
+   - **Broken Pushes & Pipelines**: pipeline CI/CD e GitLab Pages fallite.
 
-4. **Standard & Skill di Deployment ("Chiudere il Cerchio"):**
-   - Definire un contratto minimo comune che tutte le app carlessiane devono rispettare (`/healthz`, meta tag di versione, convenzioni di build).
-   - Realizzare una skill AI (`carlessian-app-contract`) per garantire che qualsiasi nuovo progetto creato dagli agenti aderisca automaticamente al monitoraggio.
+3. **☁️ Cloudflare Workers & Pages (Read-Only):**
+   - Stato dei deploy e build fallite su **Cloudflare Workers / Pages** (es. `https://lobby-sudafrica-journal.palladiusbonton.workers.dev/` e altri worker/siti ospitati su Cloudflare).
+
+4. **🌐 Netlify (Read-Only):**
+   - Stato dei deploy e build fallite su **Netlify** (es. `ricc.rocks` e altri siti statici).
+
+5. **🎼 Local Conductor / Condutree Scanner:**
+   - Scansione locale di `~/git/*/conductor/` (e worktree/condutree) per visualizzare in tabella lo stato di tutti i track/piani aperti, in corso, completati o fermi da troppo tempo.
+
+6. **📧 Email Alert Ingestor (Gmail Read-Only):**
+   - Lettura **strettamente Read-Only** delle email di errore/notifica (deploy falliti da GitHub, GitLab, Cloudflare, Netlify, certificati in scadenza, ecc.).
+   - Estensibile in fase successiva per ingerire **broken SLOs di Google Cloud (GCP) via email** e correlarli con i servizi monitorati.
+
+### Pillar 2 — Infrastructure, Synthetics & Deploy Freshness (v0.1)
+
+7. **Dashboard Salute Host & Servizi (Prometheus + Grafana / `/metrics`):**
+   - Stato di salute di workstation, home server, NAS e web app personali (Septober, giochi 3D, siti web, API Cloud Run).
+   - **Sintetici & Playability Check**: non solo HTTP 200, ma verifica funzionale (`window.__APP_READY__ === true`, nessun crash JS, endpoint API chiave).
+   - **Deploy Freshness Assertion (Anti-Incagliamento)**: confronto tra ultimo commit SHA / tag su `main` e `/.well-known/version.json` (o footer) dell'app live per intercettare deploy silenti/incagliati.
+
+8. **Standard & Skill di Deployment (`carlessian-app-contract`):**
+   - Contratto minimo comune (`/healthz`, `/version.json`, `window.__APP_READY__`) e skill AI per garantire che ogni nuova app aderisca automaticamente al monitoraggio.
+
+---
+
+## 🔒 Sicurezza & Modello di Accesso (Read-Only by Default)
+
+Tutti i connettori esterni devono operare con **credenziali strettamente Read-Only (least privilege)**:
+- **Gmail:** OAuth scope `gmail.readonly` (es. profilo isolato `gws` / `gog` RO, mai write/send/delete).
+- **GitHub:** PAT fine-grained / `gh` con permessi di sola lettura (`issues:read`, `actions:read`, `pages:read`, `metadata:read`).
+- **GitLab:** PAT con scope `read_api`.
+- **Cloudflare:** API Token con permessi `Account.Workers Scripts:Read`, `Account.Cloudflare Pages:Read`.
+- **Netlify:** Personal Access Token / OAuth RO per leggere siti e deploy status.
+- **Zero segreti in Git:** configurazione via `.env` locale (escluso da git) o `gprism`.
 
 ---
 
 ## 🚫 Non-Goals
 
-- Non vogliamo ricreare Datadog commerciale o infrastrutture complesse da enterprise multimilionaria.
-- Nessun over-engineering: configurazione minima tramite `docker-compose`, config file dichiarativi in YAML e dashboard Grafana pre-confezionate.
+- Non vogliamo ricostruire Datadog/PagerDuty enterprise o una piattaforma multi-tenant commerciale.
+- Nessuna mutazione automatica non richiesta su repo, email o deploy: la dashboard **osserva, aggrega, evidenzia e linka** (click-to-open).
+- Nessun over-engineering iniziale: prima connettori modulari e vista operativa chiara, poi Grafana/Prometheus e correlazione avanzata.
 
 ---
 
-## 🏗️ Architettura & Scelte Tecnologiche
+## 🏗️ Architettura & Decisioni Aperte (da confermare in `carlessian-palantir`)
 
-### 1. Componenti Core
-* **Prometheus:** Scrape delle metriche di sistema (`node_exporter`) e probe HTTP/TCP.
-* **Prometheus Blackbox Exporter:** Probe per HTTP 200, certificati SSL in scadenza, tempi di risposta e DNS.
-* **Grafana:** Dashboard visive semplici con alert configurabili (notifiche via Telegram / Discord / Hermes webhook).
-* **Synthetic Prober / Runner:** Piccolo worker containerizzato (es. script Node/Playwright o Python sintetico) che esegue test d'integrazione leggeri end-to-end e pubblica metriche custom a Prometheus.
+### Componenti Logici
+```
+[GitHub RO] [GitLab RO] [Cloudflare RO] [Netlify RO] [Gmail RO] [Local ~/git/*/conductor]
+        \        |            |              |            |              /
+         +-------+------------+--------------+------------+-------------+
+                                      |
+                                      v
+                    +-----------------------------------+
+                    |  Palantir Collector & Normalizer  |
+                    |  (TTL Cache + SQLite / JSON SOT)  |
+                    +-----------------------------------+
+                            /                   \
+                           v                     v
+          +-------------------------+   +-----------------------+
+          | Operational Web UI      |   | /metrics (Prometheus) |
+          | (Issues, Broken Pushes, |   | -> Grafana + Alerts   |
+          |  Conductor, Email SLOs) |   |    (Uptime & SLOs)    |
+          +-------------------------+   +-----------------------+
+```
 
-### 2. Hosting: Cloud vs Synology NAS (Decision Matrix)
-* **Opzione A — Synology NAS (Consigliata per v1):**
-  - Esecuzione continua 24/7 su Docker/Container Manager locale a costo zero.
-  - Può fare polling sia della rete locale (LAN: stampanti, NAS, host casalinghi) sia degli endpoint pubblici.
-* **Opzione B — Cloud (Cloud Run / VPS):**
-  - Raggiungibile ovunque senza dipendere dalla connettività casalinga.
-  - Costi minimi o free-tier, ma richiede tunneling sicuro (es. Tailscale) per vedere gli host interni.
+### Decisioni da allineare con Riccardo prima di scrivere codice
+*(Tracciate in `~/git/carlessian-palantir/docs/START_HERE.md`)*:
+1. **Stack tecnologico:** Go / Rust / Python / TypeScript (Hono + React) / Rails 8 — standalone web UI + `/metrics`, oppure Grafana-first?
+2. **Hosting & Topologia:** Locale su workstation/Mac (dove esiste `~/git/*/conductor/`) + sync/push verso Sinologo NAS o Cloud Run, oppure architettura ibrida (agent locale + dashboard centrale)?
+3. **Sorgente Gmail RO:** `gog` / `gws` CLI locale vs Gmail API diretta con OAuth RO?
+4. **Priorità MVP (ordine dei connettori):** partire da GH + GL + Conductor + Broken Pushes (CF/Netlify) e aggiungere Gmail/GCP SLO in M2?
 
 ---
 
 ## 📋 Contratto Carlessiano per le Applicazioni (`carlessian-app-contract`)
 
-Ogni applicazione (web game, API, tool) espone:
-1. **Endpoint di Sanità:** `GET /healthz` (restituisce `{"status": "ok", "uptime": ...}`).
-2. **Endpoint di Versione:** `GET /version.json` (oppure attributi HTML standard nel footer):
+Ogni applicazione web/API espone:
+1. **`GET /healthz`** → `{"status": "ok", "uptime": ...}`
+2. **`GET /version.json`** (o `/.well-known/version.json`):
    ```json
    {
      "repo": "palladius/family-mahjong-3d",
@@ -72,20 +123,19 @@ Ogni applicazione (web game, API, tool) espone:
      "deployed_at": "2026-10-28T08:00:00Z"
    }
    ```
-3. **Playability Hook:** Un selettore DOM o flag (`window.__APP_READY__ === true`) che conferma l'avvenuta inizializzazione del gioco/app per il prober sintetico.
+3. **Playability Hook:** `window.__APP_READY__ === true`.
 
 ---
 
 ## 🚀 Milestones di Implementazione
 
-- [ ] **M1 — Repository & Compose Starter:**
-  - Creare repository dedicato (es. `palladius/carlessian-dashboard` o `carlessian-watchtower`).
-  - `docker-compose.yml` con Prometheus, Blackbox Exporter e Grafana con configurazione provisioned automatica.
-- [ ] **M2 — Blackbox & Application Ping:**
-  - Configurare Prometheus per monitorare gli endpoint correnti (Septober, DevFest, giochi web, blog).
-  - Alert su certificati SSL in scadenza (<14 giorni) e downtime (>2 min).
-- [ ] **M3 — Synthetic & Freshness Checker:**
-  - Script prober leggero che confronta `git rev-parse HEAD` su GitHub con `deployed_at` / `commit_sha` dell'app live.
-  - Alert su "Deployment incagliato".
-- [ ] **M4 — Skill AI (`carlessian-app-contract`):**
-  - Skill per Hermes/OpenClaw che inserisce automaticamente `/version.json` e `/healthz` nei nuovi template e progetti scafoldati.
+- [ ] **M0 — Bootstrap & Alignment (`~/git/carlessian-palantir`):**
+  - Conferma stack, hosting e credenziali RO con Riccardo (`docs/START_HERE.md`).
+- [ ] **M1 — Unified Issues & Broken Pushes (GH + GL + Cloudflare + Netlify):**
+  - Collector RO con cache TTL per GHI/GLI (*su di me* vs *altri*) e stato ultimi deploy/workflow/pipeline falliti.
+- [ ] **M2 — Local Conductor / Condutree Scanner:**
+  - Scanner di `~/git/*/conductor/` con stato track, percentuale task completati e staleness.
+- [ ] **M3 — Gmail RO Alert Ingestor & GCP Broken SLOs:**
+  - Parser email RO per alert di build/deploy rotti e notifiche SLO GCP.
+- [ ] **M4 — Observability & Freshness (Prometheus + Grafana + Synthetics):**
+  - Export `/metrics`, Blackbox Prober, deploy freshness assertion (`version.json` vs `main`) e skill `carlessian-app-contract`.

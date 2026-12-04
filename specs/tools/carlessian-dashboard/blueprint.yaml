@@ -1,0 +1,18 @@
+apiVersion: respec.palladius.it/v1
+kind: SpecBlueprint
+
+metadata:
+  slug: carlessian-dashboard
+  aliases:
+    - carlessian-palantir
+  category: tools
+  title: "Carlessian Palantir (Carlessian Dashboard) — Unified Operational & Observability Control Plane"
+  created_at: "2026-10-28"
+  updated_at: "2026-12-04"
+
+implementation:
+  status: bootstrapping
+  github_repo: "https://github.com/palladius/carlessian-palantir"
+  local_checkout: "~/git/carlessian-palantir"
+  start_here: "~/git/carlessian-palantir/docs/START_HERE.md"
+  note: "Private-first repo bootstrapped from respec v0.2 SPEC.md (GH+GL issues, broken pushes across GHP/GL/Cloudflare/Netlify, local Conductor tracks, Gmail RO alerts & GCP SLOs, plus Prometheus/Grafana observability)."

@@ -2,6 +2,10 @@
 
 All notable changes to respec are documented here.
 
+## 0.3.8
+
+- Upgraded `specs/tools/carlessian-dashboard/SPEC.md` to v0.2 (*Carlessian Palantir*) expanding the scope to a unified operational Single Pane of Glass (Read-Only GitHub & GitLab issues assigned to me vs others, broken pushes across GHP/GitLab/Cloudflare Workers & Pages/Netlify, local `~/git/*/conductor/` scanner, Gmail RO alert & future GCP broken SLO ingestion, alongside Prometheus/Grafana observability) and added `blueprint.yaml` linking to `palladius/carlessian-palantir`.
+
 ## 0.3.7
 
 - Cleaned local `file:///` paths in `specs/meta/doug/{SPEC.md,README.md}` to canonical GitHub URLs (`https://github.com/palladius/doug/blob/main/docs/{SPEC,INTENT}.md`).
